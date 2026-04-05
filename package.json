@@ -1,0 +1,67 @@
+{
+  "name": "today-calendar",
+  "displayName": "Today Calendar",
+  "description": "Shows today's Google Calendar events in the Explorer sidebar",
+  "version": "0.1.0",
+  "publisher": "mrozanski",
+  "private": true,
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "todayCalendar.calendarView",
+          "name": "Today",
+          "visibility": "visible"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "todayCalendar.refresh",
+        "title": "Today Calendar: Refresh"
+      },
+      {
+        "command": "todayCalendar.signOut",
+        "title": "Today Calendar: Sign Out of Google"
+      }
+    ],
+    "configuration": {
+      "title": "Today Calendar",
+      "properties": {
+        "todayCalendar.clientId": {
+          "type": "string",
+          "default": "",
+          "description": "Google OAuth 2.0 Client ID (from Google Cloud Console)"
+        },
+        "todayCalendar.clientSecret": {
+          "type": "string",
+          "default": "",
+          "description": "Google OAuth 2.0 Client Secret"
+        },
+        "todayCalendar.refreshIntervalMinutes": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "description": "How often to refresh calendar events (minutes)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.96.0",
+    "typescript": "^5.4.0"
+  }
+}
